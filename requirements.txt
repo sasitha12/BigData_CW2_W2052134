@@ -12,3 +12,6 @@ python-dotenv
 # Azure Data Lake Storage access
 azure-storage-file-datalake
 azure-identity
+
+azure-functions
+azure-monitor-opentelemetry
