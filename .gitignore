@@ -1,0 +1,31 @@
+﻿# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Spark temporary and log files
+spark-warehouse/
+metastore_db/
+derby.log/
+*.log
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/

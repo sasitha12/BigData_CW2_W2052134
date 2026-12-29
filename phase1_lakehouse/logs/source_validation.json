@@ -1,0 +1,17 @@
+{
+    "source_file": "warehouse_iot_dataset.csv",
+    "row_count": 2500,
+    "column_count": 18,
+    "columns_match_expected": true,
+    "missing_values_total": 0,
+    "duplicate_rows": 0,
+    "duplicate_product_ids": 2400,
+    "unique_products": 100,
+    "target_values": [
+        0,
+        1
+    ],
+    "timestamp_parse_failures": 0,
+    "negative_stock_records": 0,
+    "non_positive_capacity_records": 0
+}

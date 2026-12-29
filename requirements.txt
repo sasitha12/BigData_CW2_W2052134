@@ -1,0 +1,14 @@
+
+# Phase 1 - Local Spark and Delta Lake
+pyspark==3.5.3
+delta-spark==3.3.0
+
+# Data handling and validation
+pandas
+numpy
+pyarrow
+python-dotenv
+
+# Azure Data Lake Storage access
+azure-storage-file-datalake
+azure-identity
