@@ -1,17 +1,45 @@
 {
     "source_file": "warehouse_iot_dataset.csv",
+    "file_size_bytes": 240751,
     "row_count": 2500,
     "column_count": 18,
     "columns_match_expected": true,
+    "missing_expected_columns": [],
+    "unexpected_columns": [],
     "missing_values_total": 0,
     "duplicate_rows": 0,
-    "duplicate_product_ids": 2400,
     "unique_products": 100,
+    "repeated_product_id_observations": 2400,
+    "timestamp_parse_failures": 0,
+    "numeric_conversion_failures": {
+        "Current_Stock_Level": 0,
+        "Stock_Capacity": 0,
+        "Temperature_C": 0,
+        "Humidity_%": 0,
+        "Order_Quantity": 0,
+        "Order_Fulfillment_Time_sec": 0,
+        "Transport_Delay_sec": 0,
+        "Actual_Demand": 0,
+        "Target": 0
+    },
     "target_values": [
         0,
         1
     ],
-    "timestamp_parse_failures": 0,
+    "invalid_target_records": 0,
     "negative_stock_records": 0,
-    "non_positive_capacity_records": 0
+    "non_positive_capacity_records": 0,
+    "over_capacity_records": 91,
+    "over_capacity_percentage": 3.64,
+    "validation_checks": {
+        "columns_match_expected": true,
+        "no_missing_values": true,
+        "no_duplicate_rows": true,
+        "valid_timestamps": true,
+        "valid_target_labels": true,
+        "non_negative_stock": true,
+        "positive_capacity": true,
+        "valid_numeric_values": true
+    },
+    "overall_status": "PASS"
 }

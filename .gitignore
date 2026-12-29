@@ -28,4 +28,13 @@ derby.log/
 # Operating system and editor files
 .DS_Store
 Thumbs.db
-.vscode/
+.vscode/    
+
+# Local Hadoop compatibility files
+hadoop/
+
+# Generated processing outputs
+data/processed/
+
+# Local project structure dump
+project_structure.txt
