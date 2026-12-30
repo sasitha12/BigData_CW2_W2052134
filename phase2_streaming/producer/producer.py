@@ -88,12 +88,14 @@ def create_event(row, sequence, replay_start_utc, non_alert_counter):
     stock = float(row["Current_Stock_Level"])
     capacity = float(row["Stock_Capacity"])
 
+    # Calculate occupied shelf-capacity ratio.
     if capacity > 0:
-        metric_value = 1 - (stock / capacity)
+        metric_value = stock / capacity
         metric_value = max(0.0, min(1.0, metric_value))
     else:
         metric_value = 0.0
 
+    # Trigger an alert when occupied capacity exceeds 75%.
     if metric_value > 0.75:
         event_type = "alert"
     else:
