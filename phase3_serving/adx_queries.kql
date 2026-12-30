@@ -1,0 +1,61 @@
+//
+// Big Data Analytics Coursework 2 - Phase 3
+// Azure Data Explorer (ADX) KQL Queries
+// Cluster: globalmartcw2
+// Database: globalmart
+// Table: WarehouseSilver_Fixed
+// Track: EVEN - Warehouse IoT
+// event_timestamp represents the original source Timestamp,
+// not the replay-adjusted streaming timestamp.
+//
+
+// ============================================================
+// QUERY 1: AGGREGATION BY WAREHOUSE
+// ============================================================
+
+WarehouseSilver_Fixed
+| where isnotnull(primary_metric)
+    and isnotnull(secondary_metric)
+    and isnotnull(category)
+| summarize
+    TotalRecords = count(),
+    P95StockLevel_units = round(percentile(todouble(primary_metric), 95), 2),
+    MeanFulfillmentTime_seconds = round(avg(todouble(secondary_metric)), 2)
+    by category
+| project
+    category,
+    TotalRecords,
+    P95StockLevel_units,
+    MeanFulfillmentTime_seconds
+| order by category asc;
+
+
+// ============================================================
+// QUERY 2: SUMMARY CONTEXT SEARCH USING has_any
+// ============================================================
+
+WarehouseSilver_Fixed
+| where summary_context has_any ("warehouse", "stock", "delay")
+| project
+    record_id,
+    product_id,
+    category,
+    Section_ID,
+    primary_metric,
+    secondary_metric,
+    summary_context
+| take 20;
+
+
+// ============================================================
+// QUERY 3: DAILY TIME-SERIES RECORD VOLUMES BY CATEGORY
+// ============================================================
+
+WarehouseSilver_Fixed
+| summarize
+    TotalRecords = count()
+    by
+        Day = bin(event_timestamp, 1d),
+        category
+| order by Day asc, category asc
+| render timechart;
