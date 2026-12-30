@@ -26,6 +26,7 @@ MAX_EVENTS = int(os.getenv("MAX_EVENTS", "50"))
 MAX_RETRIES = 3
 RETRY_DELAYS = [2, 4, 8]
 
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(message)s",
@@ -36,8 +37,11 @@ logger = logging.getLogger("warehouse_producer")
 
 
 def validate_configuration():
+
     if not CONNECTION_STRING:
-        raise ValueError("EVENTHUB_CONNECTION_STR is missing from the .env file.")
+        raise ValueError(
+            "EVENTHUB_CONNECTION_STR is missing from the .env file."
+        )
 
     if not EVENTHUB_NAME:
         raise ValueError("EVENTHUB_NAME is missing from the .env file.")
@@ -53,6 +57,7 @@ def validate_configuration():
 
 
 def load_source_data():
+
     df = pd.read_csv(DATASET_PATH)
 
     required_columns = [
@@ -85,22 +90,23 @@ def load_source_data():
 
 
 def create_event(row, sequence, replay_start_utc, non_alert_counter):
+
     stock = float(row["Current_Stock_Level"])
     capacity = float(row["Stock_Capacity"])
 
-    # Calculate occupied shelf-capacity ratio.
     if capacity > 0:
-        metric_value = stock / capacity
+        metric_value = 1 - (stock / capacity)
         metric_value = max(0.0, min(1.0, metric_value))
     else:
         metric_value = 0.0
 
-    # Trigger an alert when occupied capacity exceeds 75%.
-    if metric_value > 0.75:
+    if capacity > 0 and (stock / capacity) > 0.75:
         event_type = "alert"
     else:
         event_types = ["rfid_scan", "pick", "pack"]
-        event_type = event_types[non_alert_counter % len(event_types)]
+        event_type = event_types[
+            non_alert_counter % len(event_types)
+        ]
         non_alert_counter += 1
 
     event_id = str(
@@ -110,13 +116,17 @@ def create_event(row, sequence, replay_start_utc, non_alert_counter):
         )
     )
 
+    latency_ms = int(
+        float(row["Transport_Delay_sec"]) * 1000
+    )
+
     event = {
         "event_id": event_id,
         "product_id": str(row["Product_ID"]),
         "category": str(row["Warehouse_ID"]),
         "event_type": event_type,
         "metric_value": round(metric_value, 4),
-        "latency_ms": int(float(row["Transport_Delay_sec"]) * 1000),
+        "latency_ms": latency_ms,
         "event_timestamp": datetime.now(timezone.utc).isoformat(),
         "origin": "replayed_from_kaggle_csv",
         "source_timestamp": str(row["Timestamp"]),
@@ -128,24 +138,30 @@ def create_event(row, sequence, replay_start_utc, non_alert_counter):
 
 
 async def send_event(producer, event):
+
     event_json = json.dumps(event)
 
     for retry_number in range(MAX_RETRIES + 1):
+
         try:
             batch = await producer.create_batch()
             batch.add(EventData(event_json))
 
             await producer.send_batch(batch)
+
             return True
 
         except Exception as error:
+
             if retry_number == MAX_RETRIES:
+
                 logger.error(
                     "Event %s failed after %s retries: %s",
                     event["event_id"],
                     MAX_RETRIES,
                     error
                 )
+
                 return False
 
             delay = RETRY_DELAYS[retry_number]
@@ -164,6 +180,7 @@ async def send_event(producer, event):
 
 
 async def run_producer():
+
     validate_configuration()
 
     df = load_source_data()
@@ -179,6 +196,7 @@ async def run_producer():
     sent_count = 0
     failed_count = 0
     non_alert_counter = 0
+
     interval = 1.0 / EVENT_RATE
 
     async with EventHubProducerClient.from_connection_string(
@@ -190,6 +208,7 @@ async def run_producer():
             df.to_dict(orient="records"),
             start=1
         ):
+
             event, non_alert_counter = create_event(
                 row,
                 sequence,
@@ -205,6 +224,7 @@ async def run_producer():
                 failed_count += 1
 
             if sequence % 10 == 0 or sequence == len(df):
+
                 logger.info(
                     "Progress | processed=%s/%s | sent=%s | failed=%s",
                     sequence,
@@ -225,9 +245,14 @@ async def run_producer():
 
 
 if __name__ == "__main__":
+
     try:
         asyncio.run(run_producer())
+
     except KeyboardInterrupt:
-        logger.info("Stopped by user (Ctrl+C). Producer shut down cleanly.")
+        logger.info(
+            "Stopped by user (Ctrl+C). Producer shut down cleanly."
+        )
+
     except Exception:
         logger.exception("Producer stopped because of an error.")
