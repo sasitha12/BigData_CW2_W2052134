@@ -48,7 +48,7 @@ def validate_streaming_window(myblob: func.InputStream):
             if avg_metric > 0.75:
                 alerts += 1
                 telemetry["alert"] = True
-                telemetry["alert_type"] = "LOW_CAPACITY_REMAINING"
+                telemetry["alert_type"] = "COURSEWORK_THRESHOLD_EXCEEDED"
 
                 logging.warning(
                     "COURSEWORK ALERT: %s",
