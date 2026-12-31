@@ -1,0 +1,182 @@
+{
+  "model": "gpt-4.1-mini",
+  "input_facts": {
+    "product_id": "P182",
+    "records_summarised": 10,
+    "source_record_count": 33,
+    "period": {
+      "first_timestamp": "2024-01-01 00:00:00",
+      "last_timestamp": "2024-01-07 00:20:00"
+    },
+    "warehouses": [
+      "W1",
+      "W2",
+      "W3"
+    ],
+    "stock": {
+      "average": 95.5,
+      "minimum": 11.0,
+      "maximum": 198.0
+    },
+    "capacity": {
+      "average": 240.4,
+      "minimum": 165.0,
+      "maximum": 278.0
+    },
+    "actual_demand": {
+      "average": 63.2,
+      "minimum": 15.0,
+      "maximum": 118.0
+    },
+    "temperature_c": {
+      "average": 20.65,
+      "minimum": 18.1,
+      "maximum": 26.57
+    },
+    "humidity_percent": {
+      "average": 52.08,
+      "minimum": 36.82,
+      "maximum": 69.52
+    },
+    "transport_delay_sec": {
+      "average": 65.1,
+      "minimum": 11.0,
+      "maximum": 109.0
+    },
+    "inventory_status": {
+      "stock_below_demand_records": 4,
+      "other_records": 6,
+      "at_risk_percentage": 40.0,
+      "definition": "Target=1 means Current_Stock_Level < Actual_Demand; Target=0 means otherwise."
+    },
+    "source_records": [
+      {
+        "Timestamp": "2024-01-01 00:00:00",
+        "Warehouse_ID": "W1",
+        "Current_Stock_Level": 111,
+        "Stock_Capacity": 165,
+        "Actual_Demand": 67,
+        "Temperature_C": 26.57,
+        "Humidity_%": 53.18,
+        "Transport_Delay_sec": 80,
+        "Target": 0
+      },
+      {
+        "Timestamp": "2024-01-01 06:40:00",
+        "Warehouse_ID": "W3",
+        "Current_Stock_Level": 129,
+        "Stock_Capacity": 278,
+        "Actual_Demand": 31,
+        "Temperature_C": 18.35,
+        "Humidity_%": 39.43,
+        "Transport_Delay_sec": 66,
+        "Target": 0
+      },
+      {
+        "Timestamp": "2024-01-01 19:50:00",
+        "Warehouse_ID": "W1",
+        "Current_Stock_Level": 94,
+        "Stock_Capacity": 258,
+        "Actual_Demand": 74,
+        "Temperature_C": 21.31,
+        "Humidity_%": 49.63,
+        "Transport_Delay_sec": 87,
+        "Target": 0
+      },
+      {
+        "Timestamp": "2024-01-03 18:00:00",
+        "Warehouse_ID": "W2",
+        "Current_Stock_Level": 19,
+        "Stock_Capacity": 278,
+        "Actual_Demand": 88,
+        "Temperature_C": 18.52,
+        "Humidity_%": 68.47,
+        "Transport_Delay_sec": 109,
+        "Target": 1
+      },
+      {
+        "Timestamp": "2024-01-04 21:10:00",
+        "Warehouse_ID": "W1",
+        "Current_Stock_Level": 198,
+        "Stock_Capacity": 245,
+        "Actual_Demand": 15,
+        "Temperature_C": 20.98,
+        "Humidity_%": 40.47,
+        "Transport_Delay_sec": 106,
+        "Target": 0
+      },
+      {
+        "Timestamp": "2024-01-05 13:40:00",
+        "Warehouse_ID": "W1",
+        "Current_Stock_Level": 63,
+        "Stock_Capacity": 248,
+        "Actual_Demand": 118,
+        "Temperature_C": 18.1,
+        "Humidity_%": 36.89,
+        "Transport_Delay_sec": 11,
+        "Target": 1
+      },
+      {
+        "Timestamp": "2024-01-05 15:20:00",
+        "Warehouse_ID": "W3",
+        "Current_Stock_Level": 26,
+        "Stock_Capacity": 212,
+        "Actual_Demand": 37,
+        "Temperature_C": 20.57,
+        "Humidity_%": 67.74,
+        "Transport_Delay_sec": 43,
+        "Target": 1
+      },
+      {
+        "Timestamp": "2024-01-05 15:50:00",
+        "Warehouse_ID": "W1",
+        "Current_Stock_Level": 196,
+        "Stock_Capacity": 265,
+        "Actual_Demand": 30,
+        "Temperature_C": 19.49,
+        "Humidity_%": 58.65,
+        "Transport_Delay_sec": 28,
+        "Target": 0
+      },
+      {
+        "Timestamp": "2024-01-06 10:20:00",
+        "Warehouse_ID": "W3",
+        "Current_Stock_Level": 11,
+        "Stock_Capacity": 182,
+        "Actual_Demand": 92,
+        "Temperature_C": 21.47,
+        "Humidity_%": 69.52,
+        "Transport_Delay_sec": 32,
+        "Target": 1
+      },
+      {
+        "Timestamp": "2024-01-07 00:20:00",
+        "Warehouse_ID": "W1",
+        "Current_Stock_Level": 108,
+        "Stock_Capacity": 273,
+        "Actual_Demand": 80,
+        "Temperature_C": 21.13,
+        "Humidity_%": 36.82,
+        "Transport_Delay_sec": 89,
+        "Target": 0
+      }
+    ]
+  },
+  "validated_summary": {
+    "key_findings": [
+      "The average temperature across warehouses during the period was 20.65°C, ranging from 18.1°C to 26.57°C.",
+      "Transport delays averaged 65.1 seconds, with a minimum of 11 seconds and a maximum of 109 seconds.",
+      "Average stock level was 95.5 units, with a minimum of 11 units and a maximum of 198 units, compared to an average actual demand of 63.2 units.",
+      "There were 4 records (40% of the sample) where current stock levels were below actual demand, indicating potential inventory risk."
+    ],
+    "evidence_fields": [
+      "Temperature_C",
+      "Transport_Delay_sec",
+      "Current_Stock_Level",
+      "Actual_Demand",
+      "Stock_Capacity",
+      "Target"
+    ],
+    "recommended_action": "Investigate and address the instances where current stock levels are below actual demand to mitigate inventory risk."
+  }
+}

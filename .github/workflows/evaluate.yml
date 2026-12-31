@@ -1,0 +1,37 @@
+name: Phase 4 Evaluation
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install CI dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-ci.txt
+
+      - name: Lint Python files
+        run: |
+          ruff check phase4_mlops/llm_inference.py phase4_mlops/content_safety_guardrail.py tests
+
+      - name: Run automated tests
+        run: |
+          pytest -v

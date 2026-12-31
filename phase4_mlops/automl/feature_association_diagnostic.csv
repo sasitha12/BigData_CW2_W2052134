@@ -1,0 +1,11 @@
+Feature,Association_Score,Method
+Current_Stock_Level,0.7174396146000287,Absolute Pearson correlation
+Section_ID,0.4328,Categorical target-rate deviation
+Warehouse_ID,0.3710356902356902,Categorical target-rate deviation
+Actual_Demand,0.3453063013280315,Absolute Pearson correlation
+Order_Fulfillment_Time_sec,0.025017841120039443,Absolute Pearson correlation
+Humidity_%,0.017135999319886852,Absolute Pearson correlation
+Stock_Capacity,0.016743332255868725,Absolute Pearson correlation
+Transport_Delay_sec,0.015760664355977765,Absolute Pearson correlation
+Temperature_C,0.010601501316942208,Absolute Pearson correlation
+Order_Quantity,0.0033564099159227815,Absolute Pearson correlation
