@@ -357,7 +357,7 @@ The local development environment used:
 - Delta Lake 3.3.0
 - Java 17
 - Visual Studio Code
-- Git
+  - Git
 
 Cloud-based components additionally require appropriately configured Azure resources, valid authentication and the required permissions.
 
